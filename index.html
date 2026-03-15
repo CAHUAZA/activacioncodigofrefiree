@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activar Diamantes</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0a0a0a,#1a1a1a,#000);
+color:white;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* diamantes */
+
+.diamond{
+position:absolute;
+top:-20px;
+color:#00ffff;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-20px);}
+100%{transform:translateY(110vh);}
+}
+
+/* contenedor */
+
+.container{
+background:rgba(0,0,0,0.85);
+border-radius:20px;
+padding:30px;
+width:90%;
+max-width:420px;
+text-align:center;
+box-shadow:0 0 25px cyan;
+}
+
+/* titulo */
+
+h1{
+font-size:32px;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{color:#00ffff;}
+to{color:#ffcc00;}
+}
+
+p{
+margin-bottom:10px;
+}
+
+/* inputs */
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+font-size:15px;
+}
+
+/* boton */
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#ffcc00;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#ffaa00;
+}
+
+/* barra carga */
+
+.barra{
+width:100%;
+height:15px;
+background:#333;
+border-radius:10px;
+margin-top:15px;
+overflow:hidden;
+display:none;
+}
+
+.progreso{
+height:100%;
+width:0%;
+background:lime;
+}
+
+#mensaje{
+margin-top:15px;
+font-size:17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="titulo">JOSECITO</h1>
+
+<p>💎 Activar Diamantes</p>
+
+<input type="text" id="idff" placeholder="ID Free Fire">
+<input type="text" id="name" placeholder="Usuario / Name">
+<input type="text" id="pais" placeholder="País">
+<input type="text" id="codigo" placeholder="Código">
+
+<button onclick="activar()">ACTIVAR</button>
+
+<div class="barra" id="barra">
+<div class="progreso" id="progreso"></div>
+</div>
+
+<p id="mensaje"></p>
+
+</div>
+
+<script>
+
+/* titulo animado */
+
+let palabras=["JOSECITO","DIAMANTES","FREE FIRE"];
+let i=0;
+
+setInterval(()=>{
+
+document.getElementById("titulo").innerText=palabras[i];
+i++;
+if(i>=palabras.length){i=0;}
+
+},2000);
+
+
+/* activar codigo */
+
+function activar(){
+
+let idff=document.getElementById("idff").value.trim();
+let name=document.getElementById("name").value.trim();
+let pais=document.getElementById("pais").value.trim();
+let codigo=document.getElementById("codigo").value.trim();
+
+let mensaje=document.getElementById("mensaje");
+
+/* verificar campos */
+
+if(idff=="" || name=="" || pais=="" || codigo==""){
+
+mensaje.innerHTML="⚠️ COMPLETE TODAS LAS CASILLAS";
+mensaje.style.color="orange";
+return;
+
+}
+
+/* verificar codigo */
+
+let usado=localStorage.getItem("codigoFF");
+
+if(usado===codigo){
+
+mensaje.innerHTML="❌ CODIGO YA ACTIVADO. RECHAZADO";
+mensaje.style.color="red";
+return;
+
+}
+
+/* guardar codigo */
+
+localStorage.setItem("codigoFF",codigo);
+
+/* barra carga */
+
+let barra=document.getElementById("barra");
+let progreso=document.getElementById("progreso");
+
+barra.style.display="block";
+
+let ancho=0;
+
+let carga=setInterval(()=>{
+
+ancho+=5;
+
+progreso.style.width=ancho+"%";
+
+if(ancho>=100){
+
+clearInterval(carga);
+
+mensaje.innerHTML="✅ CODIGO DE DIAMANTE ACTIVADO. PUEDES CANJEAR.";
+mensaje.style.color="lime";
+
+}
+
+},100);
+
+}
+
+
+/* diamantes animados */
+
+function crearDiamante(){
+
+let d=document.createElement("div");
+
+d.classList.add("diamond");
+
+d.innerHTML="💎";
+
+d.style.left=Math.random()*100+"%";
+
+d.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(d);
+
+setTimeout(()=>{d.remove();},5000);
+
+}
+
+setInterval(crearDiamante,400);
+
+</script>
+
+</body>
+</html>
